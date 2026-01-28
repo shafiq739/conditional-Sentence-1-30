@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conditional Practice</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+      }
+      .app {
+        width: 95%;
+        max-width: 480px;
+        background: #020617;
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+      }
+      h1 {
+        text-align: center;
+        font-size: 22px;
+        margin-bottom: 18px;
+      }
+      .card {
+        border: 1px solid #334155;
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .question {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .options {
+        margin-top: 14px;
+        display: grid;
+        gap: 10px;
+      }
+      .option {
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #334155;
+        cursor: pointer;
+      }
+      .option:hover {
+        background: #1e293b;
+      }
+      .correct {
+        background: #166534;
+        border-color: #22c55e;
+      }
+      .wrong {
+        background: #7f1d1d;
+        border-color: #ef4444;
+      }
+      .btn {
+        margin-top: 16px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        background: #2563eb;
+        color: white;
+        display: none;
+      }
+      .footer {
+        margin-top: 14px;
+        text-align: center;
+        font-size: 14px;
+        color: #cbd5f5;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app">
+      <h1>Conditional Sentence Practice</h1>
+
+      <div class="card">
+        <div class="question" id="question"></div>
+        <div class="options" id="options"></div>
+        <button class="btn" id="nextBtn">Next</button>
+      </div>
+
+      <div class="footer">
+        Question <span id="current">1</span> / <span id="total"></span>
+      </div>
+    </div>
+
+    <script>
+      const quiz = [
+        {
+          q: "1. Conditionals are of —.",
+          o: ["two kinds", "five kinds", "three kinds", "four kinds"],
+          a: 3,
+        },
+        {
+          q: "2. Which one of the following uses zero conditional?",
+          o: [
+            "If he came, I would go",
+            "If he come, I will go",
+            "If you hit ice, it melts",
+            "If he had come, I would go",
+          ],
+          a: 2,
+        },
+        {
+          q: "3. If he has time, he — us next Friday.",
+          o: ["visits", "would go", "have gone", "was gone"],
+          a: 0,
+        },
+        {
+          q: "4. If you buy one tshirt, you — the second one free.",
+          o: ["would get", "get", "got", "will have gotten"],
+          a: 1,
+        },
+        {
+          q: "5. If you stay too long in the sun, your skin —.",
+          o: ["burn", "burnt", "burned", "burns"],
+          a: 3,
+        },
+        {
+          q: "6. If it is winter, it (feel) cool. If it is summer, it (feel) hot.",
+          o: ["felt", "would feel", "feels", "will feel"],
+          a: 2,
+        },
+        {
+          q: "7. If Alex — me, I will email the documents.",
+          o: ["asks", "will ask", "has asked", "will tell"],
+          a: 0,
+        },
+        {
+          q: "8. ———, we won’t have much to talk about.",
+          o: [
+            "If he not comes",
+            "Unless he comes",
+            "If he came",
+            "If he didn’t come",
+            "Unless he does not come",
+          ],
+          a: 1,
+        },
+        {
+          q: "9. If a ruby is heated, it — temporarily lose its colour.",
+          o: ["will", "would", "does", "has"],
+          a: 0,
+        },
+        {
+          q: "10. If the parliamentary body —, the bill will be placed in the parliament.",
+          o: ["approved", "had approved", "approves", "has approved"],
+          a: 2,
+        },
+        {
+          q: "11. He won't pass his exam unless he — much harder.",
+          o: ["studies", "study", "will study", "may study"],
+          a: 0,
+        },
+        {
+          q: "12. If it rains, we — ludo.",
+          o: ["would play", "will play", "played", "would have played"],
+          a: 1,
+        },
+        {
+          q: "13. If you make delay, you — the train.",
+          o: ["would miss", "should miss", "shall miss", "will miss"],
+          a: 3,
+        },
+        {
+          q: "14. If he — on telling lies nobody will believe a word he says.",
+          o: ["go", "continues", "goes", "will go"],
+          a: 2,
+        },
+        {
+          q: "15. If forests are destroyed, wild animals — their natural inhabitation.",
+          o: ["loses", "lost", "will lose", "will have lost"],
+          a: 2,
+        },
+        {
+          q: "16. If he runs fast, he — win the prize.",
+          o: ["would", "will", "can", "could"],
+          a: 1,
+        },
+        {
+          q: "17. If he has time, he — us next Friday.",
+          o: ["visit", "visited", "will visit", "will have visit"],
+          a: 2,
+        },
+        {
+          q: "18. If you paint that picture well, they — it in the exhibition.",
+          o: ["will hang", "would hang", "hung", "will have hung", "hanged"],
+          a: 0,
+        },
+        {
+          q: "19. Rokeya — from her post if she is late again.",
+          o: [
+            "is dismissed",
+            "has been dismissed",
+            "will be dismissed",
+            "will dismissed",
+            "is dismissing",
+          ],
+          a: 2,
+        },
+        {
+          q: "20. If the price is low, the demand —.",
+          o: [
+            "is increased",
+            "will be increased",
+            "would be increased",
+            "will increase",
+          ],
+          a: 3,
+        },
+        {
+          q: "21. If I — a millionaire, I — help every worthy cause.",
+          o: ["be, should", "was, could", "were, would", "on, may"],
+          a: 2,
+        },
+        {
+          q: "22. The boy — unless he apologized sincerely.",
+          o: [
+            "not be forgiven",
+            "have not be forgiven",
+            "has not forgiven",
+            "would not be forgiven",
+          ],
+          a: 3,
+        },
+        {
+          q: "23. If your sister —, she would come.",
+          o: ["invited", "inviting", "invites", "were invited"],
+          a: 3,
+        },
+        {
+          q: "24. Choose the correct sentence:",
+          o: [
+            "If I had a camera, I would have taken some photographs.",
+            "If I had a camera, I would taken some photographs.",
+            "If I had a camera, I would take some photographs.",
+            "If I had a camera, I took some photographs.",
+          ],
+          a: 2,
+        },
+        {
+          q: "25. Choose the correct sentence:",
+          o: [
+            "If I found a bag in the street, I will take it to the police.",
+            "If I found a bag in the street, I would take it to the police.",
+            "If I found a bag in the street, I took it to the police.",
+            "If I found a bag in the street, I will be taking it to the police.",
+          ],
+          a: 1,
+        },
+        {
+          q: "26. It would be pleasant/better if we — where to go.",
+          o: ["know", "known", "knew", "had known"],
+          a: 2,
+        },
+        {
+          q: "27. If I were you, I — anyone about this.",
+          o: [
+            "wouldn’t told",
+            "wouldn’t have told",
+            "wouldn’t be telling",
+            "wouldn’t tell",
+          ],
+          a: 3,
+        },
+        {
+          q: "28. I could go for a drive if today — Saturday.",
+          o: ["was", "is", "were", "could be"],
+          a: 2,
+        },
+        {
+          q: "29. If we had a boat, we — the river.",
+          o: [
+            "will be crossing",
+            "will cross",
+            "would cross",
+            "would make cross",
+          ],
+          a: 2,
+        },
+        {
+          q: "30. If I knew the answer, — tell you.",
+          o: ["I’ll", "I’d", "I must", "I can", "I may"],
+          a: 1,
+        },
+      ];
+
+      quiz.sort(() => Math.random() - 0.5);
+
+      let index = 0,
+        score = 0;
+      const qBox = document.getElementById("question");
+      const optBox = document.getElementById("options");
+      const nextBtn = document.getElementById("nextBtn");
+      const current = document.getElementById("current");
+      const total = document.getElementById("total");
+
+      total.innerText = quiz.length;
+
+      function loadQ() {
+        const d = quiz[index];
+        qBox.innerText = d.q;
+        optBox.innerHTML = "";
+        nextBtn.style.display = "none";
+        current.innerText = index + 1;
+
+        d.o.forEach((op, i) => {
+          const div = document.createElement("div");
+          div.className = "option";
+          div.innerText = op;
+          div.onclick = () => select(div, i);
+          optBox.appendChild(div);
+        });
+      }
+
+      function select(el, i) {
+        const correct = quiz[index].a;
+        const all = document.querySelectorAll(".option");
+        all.forEach((o) => (o.onclick = null));
+
+        if (i === correct) {
+          el.classList.add("correct");
+          score++;
+        } else {
+          el.classList.add("wrong");
+          all[correct].classList.add("correct");
+        }
+        nextBtn.style.display = "block";
+      }
+
+      nextBtn.onclick = () => {
+        index++;
+        if (index < quiz.length) loadQ();
+        else {
+          qBox.innerText = "Practice Completed 🎉";
+          optBox.innerHTML = `<div class="option correct">Score : ${score} / ${quiz.length}</div>`;
+          document.querySelector(".footer").innerText = "Well done!";
+        }
+      };
+
+      loadQ();
+    </script>
+  </body>
+</html>
